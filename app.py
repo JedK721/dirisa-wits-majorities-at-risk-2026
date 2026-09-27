@@ -106,7 +106,11 @@ def colour(party_short):
     return EXTRA_COLOURS[sum(map(ord, party_short)) % len(EXTRA_COLOURS)]
 
 
-@st.cache_data
+# Shown while the data and model load, instead of Streamlit's default "Running load()..."
+LOADING_MESSAGE = "Loading the data, because no data left behind, after all..."
+
+
+@st.cache_data(show_spinner=LOADING_MESSAGE)
 def load():
     mun = pd.read_parquet(DATA / "municipalities.parquet")
     mun["party_short"] = mun["party"].map(short)
@@ -135,14 +139,14 @@ def load():
     return mun, history, geojson, provinces, bbox
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner=LOADING_MESSAGE)
 def load_model():
     # The final model from the notebook: a logistic regression (scaler + model in one pipeline)
     bundle = joblib.load(MODEL_FILE)
     return bundle["model"], bundle["features"]
 
 
-@st.cache_data
+@st.cache_data(show_spinner=LOADING_MESSAGE)
 def load_past():
     # The majorities of 2011->2016 and 2016->2021 (as in the notebook), and the model's test on 2016->2021
     past = pd.read_parquet(DATA / "past_majorities.parquet")
