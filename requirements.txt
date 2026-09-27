@@ -1,0 +1,7 @@
+streamlit==1.64.0
+plotly==7.1.0
+pandas==2.3.3
+pyarrow==25.0.1
+# must match the scikit-learn version that saved models/final_model.joblib
+scikit-learn==1.6.1
+joblib

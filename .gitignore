@@ -1,0 +1,8 @@
+# large raw downloads (only needed by prepare_data.py)
+data/zaf_geo.zip
+data/hdx.json
+.venv/
+__pycache__/
+
+# zips of the project made for sharing
+/dirisa_dashboard*.zip

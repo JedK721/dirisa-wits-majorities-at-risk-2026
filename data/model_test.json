@@ -1,0 +1,9 @@
+{
+ "trained_on": "2011\u21922016",
+ "tested_on": "2016\u21922021",
+ "kept_correct": 105,
+ "false_alarms": 28,
+ "missed": 14,
+ "caught": 39,
+ "top20_lost": 17
+}
