@@ -107,7 +107,7 @@ def colour(party_short):
 
 
 # Shown while the data and model load, instead of Streamlit's default "Running load()..."
-LOADING_MESSAGE = "Loading the data, because no data left behind, after all..."
+LOADING_MESSAGE = "Loading the data, because no data left behind, after all :)"
 
 
 @st.cache_data(show_spinner=LOADING_MESSAGE)
